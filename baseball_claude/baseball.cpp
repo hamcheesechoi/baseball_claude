@@ -18,5 +18,13 @@ Result judge(int answer, int guess) {
             ++strikes;
     }
 
-    return { strikes, 0 };
+    int balls = 0;
+    for (int i = 0; i < 3; ++i) {
+        for (int j = 0; j < 3; ++j) {
+            if (i != j && answerDigits[i] == guessDigits[j])
+                ++balls;
+        }
+    }
+
+    return { strikes, balls };
 }
