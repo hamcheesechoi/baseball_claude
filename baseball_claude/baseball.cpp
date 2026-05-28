@@ -9,8 +9,8 @@ static Digits extractDigits(int number) {
 
 static int countStrikes(const Digits& answer, const Digits& guess) {
     int count = 0;
-    for (int i = 0; i < 3; ++i) {
-        if (answer[i] == guess[i])
+    for (int pos = 0; pos < 3; ++pos) {
+        if (answer[pos] == guess[pos])
             ++count;
     }
     return count;
@@ -18,9 +18,9 @@ static int countStrikes(const Digits& answer, const Digits& guess) {
 
 static int countBalls(const Digits& answer, const Digits& guess) {
     int count = 0;
-    for (int i = 0; i < 3; ++i) {
-        for (int j = 0; j < 3; ++j) {
-            if (i != j && answer[i] == guess[j])
+    for (int answerPos = 0; answerPos < 3; ++answerPos) {
+        for (int guessPos = 0; guessPos < 3; ++guessPos) {
+            if (answerPos != guessPos && answer[answerPos] == guess[guessPos])
                 ++count;
         }
     }
@@ -28,8 +28,8 @@ static int countBalls(const Digits& answer, const Digits& guess) {
 }
 
 Result judge(int answer, int guess) {
-    Digits answerDigits = extractDigits(answer);
-    Digits guessDigits  = extractDigits(guess);
+    const Digits answerDigits = extractDigits(answer);
+    const Digits guessDigits  = extractDigits(guess);
 
     return { countStrikes(answerDigits, guessDigits),
              countBalls(answerDigits, guessDigits) };
