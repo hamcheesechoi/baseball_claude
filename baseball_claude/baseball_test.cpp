@@ -8,6 +8,13 @@ TEST(BaseballTest, ExactMatch3Strikes) {
     EXPECT_EQ(0, r.balls);
 }
 
+// Cycle 2: 123 vs 149 -> 1 strike, 0 balls
+TEST(BaseballTest, OneStrikeZeroBalls) {
+    Result r = judge(123, 149);
+    EXPECT_EQ(1, r.strikes);
+    EXPECT_EQ(0, r.balls);
+}
+
 int main(int argc, char** argv) {
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
